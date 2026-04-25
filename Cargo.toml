@@ -39,6 +39,7 @@ tfhe = { path = "../../_references/zama/tfhe-rs/tfhe", default-features = false,
     "zk-pok",
     "extended-types",
     "software-prng",
+    "shortint-client-js-wasm-api",
 ] }
 
 # Workspace dependencies for tfhe submodules

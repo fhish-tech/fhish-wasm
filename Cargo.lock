@@ -993,13 +993,17 @@ dependencies = [
  "bincode",
  "blake3",
  "bytemuck",
+ "console_error_panic_hook",
  "dyn-stack",
+ "getrandom",
  "itertools 0.14.0",
+ "js-sys",
  "paste",
  "pulp",
  "rand_core",
  "rayon",
  "serde",
+ "serde-wasm-bindgen",
  "sha3",
  "strum",
  "tfhe-csprng",
@@ -1008,6 +1012,8 @@ dependencies = [
  "tfhe-safe-serialize",
  "tfhe-versionable",
  "tfhe-zk-pok",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
 ]
 
 [[package]]
