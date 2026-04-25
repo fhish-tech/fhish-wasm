@@ -25,6 +25,7 @@ export class FhisClientKey {
     [Symbol.dispose](): void;
     static deserialize(buffer: Uint8Array): FhisClientKey;
     static generate(config: FhisConfig): FhisClientKey;
+    static generate_deterministic(config: FhisConfig, seed_hi: bigint, seed_lo: bigint): FhisClientKey;
     static safe_deserialize(buffer: Uint8Array, serialized_size_limit: bigint): FhisClientKey;
     safe_serialize(serialized_size_limit: bigint): Uint8Array;
     serialize(): Uint8Array;

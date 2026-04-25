@@ -216,6 +216,20 @@ class FhisClientKey {
         return FhisClientKey.__wrap(ret[0]);
     }
     /**
+     * @param {FhisConfig} config
+     * @param {bigint} seed_hi
+     * @param {bigint} seed_lo
+     * @returns {FhisClientKey}
+     */
+    static generate_deterministic(config, seed_hi, seed_lo) {
+        _assertClass(config, FhisConfig);
+        const ret = wasm.fhisclientkey_generate_deterministic(config.__wbg_ptr, seed_hi, seed_lo);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return FhisClientKey.__wrap(ret[0]);
+    }
+    /**
      * @param {Uint8Array} buffer
      * @param {bigint} serialized_size_limit
      * @returns {FhisClientKey}

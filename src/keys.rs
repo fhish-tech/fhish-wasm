@@ -28,6 +28,13 @@ impl FhisClientKey {
     }
 
     #[wasm_bindgen]
+    pub fn generate_deterministic(config: &FhisConfig, seed_hi: u64, seed_lo: u64) -> Result<FhisClientKey, JsError> {
+        use tfhe::core_crypto::commons::math::random::Seed;
+        let seed = Seed((seed_hi as u128) << 64 | (seed_lo as u128));
+        catch_panic_result(|| Ok(FhisClientKey(tfhe::ClientKey::generate_with_seed(config.0.clone(), seed))))
+    }
+
+    #[wasm_bindgen]
     pub fn serialize(&self) -> Result<Vec<u8>, JsError> {
         catch_panic_result(|| bincode::serialize(&self.0).map_err(into_js_error))
     }
